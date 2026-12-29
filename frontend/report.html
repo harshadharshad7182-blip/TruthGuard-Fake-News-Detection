@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report Fake News - TruthGuard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <h2>TruthGuard</h2>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="news-detector.html">News Detector</a></li>
+                <li><a href="media-literacy.html">Media Literacy</a></li>
+                <li><a href="fact-checking.html">Fact Checking</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="report.html">Report News</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="report-hero">
+        <h1>Report Suspicious News</h1>
+
+        <p>
+            Help us identify and report misleading information.
+            Submit suspicious news for further review.
+        </p>
+    </section>
+
+    <section class="report-container">
+
+        <h2>Submit a Report</h2>
+
+        <form id="reportForm">
+
+            <label for="reporterName">Your Name</label>
+            <input
+                type="text"
+                id="reporterName"
+                placeholder="Enter your name"
+                required
+            >
+
+            <label for="newsHeadline">News Headline</label>
+            <input
+                type="text"
+                id="newsHeadline"
+                placeholder="Enter the suspicious news headline"
+                required
+            >
+
+            <label for="newsUrl">News Source URL</label>
+            <input
+                type="url"
+                id="newsUrl"
+                placeholder="https://example.com/news"
+            >
+
+            <label for="newsPlatform">Where did you find this news?</label>
+
+            <select id="newsPlatform" required>
+                <option value="">Select a platform</option>
+                <option value="Facebook">Facebook</option>
+                <option value="Instagram">Instagram</option>
+                <option value="WhatsApp">WhatsApp</option>
+                <option value="YouTube">YouTube</option>
+                <option value="News Website">News Website</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="reportReason">
+                Why do you think this news is suspicious?
+            </label>
+
+            <textarea
+                id="reportReason"
+                rows="5"
+                placeholder="Explain why you think this news may be misleading..."
+                required
+            ></textarea>
+
+            <button type="submit">Submit Report</button>
+
+        </form>
+
+    </section>
+
+    <footer>
+        <p>© 2026 TruthGuard. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/report.js"></script>
+
+</body>
+</html>

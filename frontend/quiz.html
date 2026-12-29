@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Media Literacy Quiz - TruthGuard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <h2>TruthGuard</h2>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="news-detector.html">News Detector</a></li>
+                <li><a href="media-literacy.html">Media Literacy</a></li>
+                <li><a href="fact-checking.html">Fact Checking</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="quiz-hero">
+        <h1>Media Literacy Quiz</h1>
+        <p>Test your knowledge about fake news and misinformation.</p>
+    </section>
+
+    <section class="quiz-container">
+
+        <h2>Test Your Knowledge</h2>
+
+        <form id="quizForm">
+
+            <div class="question">
+                <h3>1. What is fake news?</h3>
+
+                <label><input type="radio" name="q1" value="a"> Verified information</label>
+                <label><input type="radio" name="q1" value="b"> False or misleading information presented as news</label>
+                <label><input type="radio" name="q1" value="c"> Educational content</label>
+                <label><input type="radio" name="q1" value="d"> Weather updates</label>
+            </div>
+
+            <div class="question">
+                <h3>2. What should you do before sharing news?</h3>
+
+                <label><input type="radio" name="q2" value="a"> Share immediately</label>
+                <label><input type="radio" name="q2" value="b"> Ignore the source</label>
+                <label><input type="radio" name="q2" value="c"> Verify the information</label>
+                <label><input type="radio" name="q2" value="d"> Change the headline</label>
+            </div>
+
+            <div class="question">
+                <h3>3. What is misinformation?</h3>
+
+                <label><input type="radio" name="q3" value="a"> False information shared without necessarily intending harm</label>
+                <label><input type="radio" name="q3" value="b"> Always verified information</label>
+                <label><input type="radio" name="q3" value="c"> Official announcements</label>
+                <label><input type="radio" name="q3" value="d"> Scientific research</label>
+            </div>
+
+            <div class="question">
+                <h3>4. Which is a reliable way to verify news?</h3>
+
+                <label><input type="radio" name="q4" value="a"> Trust every social media post</label>
+                <label><input type="radio" name="q4" value="b"> Check multiple credible sources</label>
+                <label><input type="radio" name="q4" value="c"> Believe attractive headlines</label>
+                <label><input type="radio" name="q4" value="d"> Forward without reading</label>
+            </div>
+
+            <div class="question">
+                <h3>5. What is clickbait?</h3>
+
+                <label><input type="radio" name="q5" value="a"> A scientific report</label>
+                <label><input type="radio" name="q5" value="b"> A verified government notice</label>
+                <label><input type="radio" name="q5" value="c"> A headline designed to attract clicks</label>
+                <label><input type="radio" name="q5" value="d"> An educational lesson</label>
+            </div>
+
+            <button type="submit">Submit Quiz</button>
+
+        </form>
+
+        <div id="quizResult">
+            <h2>Your Result</h2>
+            <p id="score"></p>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 TruthGuard. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/quiz.js"></script>
+
+</body>
+</html>

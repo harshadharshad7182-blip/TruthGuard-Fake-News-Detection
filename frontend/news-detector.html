@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI News Detector - TruthGuard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav>
+            <h2>TruthGuard</h2>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="news-detector.html">News Detector</a></li>
+                <li><a href="media-literacy.html">Media Literacy</a></li>
+                <li><a href="fact-checking.html">Fact Checking</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- News Detector Section -->
+    <section class="detector-section">
+
+        <h1>AI Fake News Detector</h1>
+
+        <p>
+            Check suspicious news and analyse its credibility
+            using Artificial Intelligence.
+        </p>
+
+        <form id="detectorForm">
+
+            <label for="headline">News Headline</label>
+
+            <input
+                type="text"
+                id="headline"
+                placeholder="Enter the news headline..."
+                required
+            >
+
+            <label for="newsContent">News Article</label>
+
+            <textarea
+                id="newsContent"
+                rows="8"
+                placeholder="Paste the complete news article here..."
+                required
+            ></textarea>
+
+            <button type="submit">Analyse News</button>
+
+        </form>
+
+        <!-- Analysis Result -->
+        <div id="result">
+
+            <h2>Analysis Result</h2>
+
+            <p id="resultMessage">
+                Your news analysis will appear here.
+            </p>
+
+        </div>
+        <p class="disclaimer">
+    AI-generated analysis is indicative only.
+    Always verify information using trusted sources before sharing.
+</p>
+
+    </section>
+
+    <footer>
+        <p>© 2026 TruthGuard. All Rights Reserved.</p>
+    </footer>
+    <script src="js/news-detector.js"></script>
+</body>
+</html>
