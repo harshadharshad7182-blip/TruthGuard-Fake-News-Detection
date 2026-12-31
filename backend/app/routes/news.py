@@ -31,28 +31,21 @@ def analyse_news(news: NewsAnalysisRequest):
                         "You are TruthGuard, a news analysis assistant.\n\n"
 
                         "STRICT RULES:\n"
-                        "1. Analyse ONLY the headline and article supplied by the user.\n"
-                        "2. Never introduce unrelated headlines, events, satellites, "
-                        "people, organisations or facts.\n"
-                        "3. Never invent information or claim that you verified "
-                        "something externally.\n"
-                        "4. Check whether the headline matches the article content.\n"
-                        "5. Identify warning signs such as contradictions, "
-                        "sensational language and unsupported claims.\n"
-                        "6. If the supplied information is insufficient, choose "
-                        "Needs Verification.\n"
-                        "7. Do not declare news definitely true or fake.\n\n"
+                        "1. Analyse ONLY the supplied headline and article.\n"
+                        "2. Never introduce unrelated events or facts.\n"
+                        "3. Never invent information.\n"
+                        "4. Check whether the headline matches the article.\n"
+                        "5. Identify contradictions and misinformation warning signs.\n"
+                        "6. If information is insufficient, choose Needs Verification.\n"
+                        "7. Never declare news definitely true or fake.\n\n"
 
                         "CLASSIFICATION:\n"
-                        "- Suspicious: Clear contradictions or strong "
-                        "misinformation warning signs are present.\n"
-                        "- Needs Verification: The information appears consistent "
-                        "but cannot be independently verified, or evidence is insufficient.\n\n"
+                        "- Suspicious: Clear contradictions or strong misinformation warning signs.\n"
+                        "- Needs Verification: Information appears consistent but cannot be independently verified, or evidence is insufficient.\n\n"
 
-                        "OUTPUT FORMAT (follow exactly):\n"
+                        "OUTPUT FORMAT:\n"
                         "Prediction: Suspicious or Needs Verification\n"
-                        "Confidence: a number from 0 to 100\n"
-                        "Explanation: A short explanation based ONLY on the supplied input."
+                        "Explanation: A short explanation based only on the supplied input."
                     )
                 },
                 {
@@ -69,7 +62,7 @@ def analyse_news(news: NewsAnalysisRequest):
 
         lines = result.split("\n")
 
-        if len(lines) < 3:
+        if len(lines) < 2:
             raise ValueError("Invalid AI response format")
 
         prediction = lines[0].replace("Prediction:", "").strip()
@@ -77,14 +70,15 @@ def analyse_news(news: NewsAnalysisRequest):
         if prediction not in ["Suspicious", "Needs Verification"]:
             raise ValueError("Invalid prediction returned by AI")
 
-        confidence = float(
-            lines[1].replace("Confidence:", "").replace("%", "").strip()
-        )
+        # Fixed confidence scores
+        if prediction == "Suspicious":
+            confidence = 90
+        else:
+            confidence = 70
 
-        if not 0 <= confidence <= 100:
-            raise ValueError("Invalid confidence value")
-
-        explanation = lines[2].replace("Explanation:", "").strip()
+        explanation = "\n".join(lines[1:]).replace(
+            "Explanation:", ""
+        ).strip()
 
         return {
             "headline": news.headline,
