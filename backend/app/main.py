@@ -1,5 +1,5 @@
-
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.database.database import engine, Base
 
@@ -21,6 +21,20 @@ app = FastAPI(
     title="TruthGuard API",
     description="Fake News Detection and Media Literacy Platform",
     version="1.0.0"
+)
+
+
+# Enable CORS
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://truthguard-fake-news-detection-us7i.onrender.com",
+        "http://127.0.0.1:5500",
+        "http://localhost:5500"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
