@@ -22,13 +22,16 @@ if (registerForm) {
         };
 
         try {
-            const response = await fetch("http://127.0.0.1:8000/users/register", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(userData)
-            });
+            const response = await fetch(
+                "https://truthguard-backend-v56p.onrender.com/users/register",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(userData)
+                }
+            );
 
             const result = await response.json();
 
@@ -41,7 +44,7 @@ if (registerForm) {
 
             registerForm.reset();
 
-            window.location.href = "login.html";
+            window.location.href = "./login.html";
 
         } catch (error) {
             alert("Unable to connect to the server. Please try again.");

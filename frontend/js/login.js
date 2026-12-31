@@ -14,13 +14,16 @@ if (loginForm) {
         };
 
         try {
-            const response = await fetch("http://127.0.0.1:8000/users/login", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(loginData)
-            });
+            const response = await fetch(
+                "https://truthguard-backend-v56p.onrender.com/users/login",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(loginData)
+                }
+            );
 
             const result = await response.json();
 
